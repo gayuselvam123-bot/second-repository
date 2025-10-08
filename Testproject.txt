@@ -1,0 +1,41 @@
+package testproject;
+
+import java.io.FileNotFoundException;
+import java.io.FileReader;
+import java.util.Properties;
+import project.Guru99Login;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.chrome.ChromeDriver;
+import project.Guru99Login;
+
+public class Guru99Test {
+private static WebDriver wd;
+	public static void main(String[] args) throws Exception {
+		run();
+		
+	}
+	private static void run() throws Exception {
+		wd=new ChromeDriver();
+		FileReader fr = new FileReader("C:\\Users\\gayus\\eclipse-workspace\\maven\\MavenDemo\\src\\test\\java\\testproject\\Guru.properties");
+		Properties p = new Properties();
+		p.load(fr);
+		wd.get(p.getProperty("url"));
+		wd.manage().window().maximize();
+		Guru99Login gl = new Guru99Login(wd);
+        gl.setEmail(p.getProperty("email"));
+		gl.radioAndChechbox();
+		gl.acessingLink();
+		gl.ajax();
+	    gl.login(p.getProperty("ee"),p.getProperty("pp"));
+        gl.deleteRecord(p.getProperty("num"));
+		gl.demoPage(p.getProperty("email1"),(p.getProperty("num1")));
+		gl.dragAndDrop();
+		gl.insuranceProject(p.getProperty("name"),p.getProperty("fname"),p.getProperty("sname"),p.getProperty("phn"),p.getProperty("yearr"),p.getProperty("monthh"),p.getProperty("datee"),p.getProperty("lperiod"),p.getProperty("addr"),p.getProperty("st"),p.getProperty("ci"),p.getProperty("co"),p.getProperty("po"),p.getProperty("em"),p.getProperty("pa"),p.getProperty("cp"),p.getProperty("em1"),p.getProperty("psw"));
+	    gl.agileproject(p.getProperty("aid"),p.getProperty("apsw"),p.getProperty("ano"));
+		gl.BankProject(p.getProperty("bid"),p.getProperty("bpsw"),p.getProperty("cn"),p.getProperty("cd"),p.getProperty("ca"),p.getProperty("cc"),p.getProperty("cs"),p.getProperty("cpi"),p.getProperty("cp"),p.getProperty("ce"),p.getProperty("eid"),p.getProperty("dcid"));
+	    gl.telecomProject(p.getProperty("sid"),p.getProperty("tln"),p.getProperty("te"),p.getProperty("ta"),p.getProperty("tp"),p.getProperty("tpr"),p.getProperty("tpl"),p.getProperty("tpi"),p.getProperty("tps"),p.getProperty("tpt"),p.getProperty("tpti"),p.getProperty("tpts"),p.getProperty("tcid"));
+		gl.payment(p.getProperty("pq"),p.getProperty("pc"),p.getProperty("pm"),p.getProperty("py"),p.getProperty("pcvv"));
+	
+	
+	}
+}
